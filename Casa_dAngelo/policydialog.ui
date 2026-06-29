@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>PolicyDialog</class>
+ <widget class="QDialog" name="PolicyDialog">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>540</width><height>500</height></rect></property>
+  <property name="windowTitle"><string>Страховий поліс</string></property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="spacing"><number>8</number></property>
+   <property name="leftMargin"><number>16</number></property>
+   <property name="topMargin"><number>16</number></property>
+   <property name="rightMargin"><number>16</number></property>
+   <property name="bottomMargin"><number>12</number></property>
+   <item>
+    <widget class="QGroupBox" name="groupPolicy">
+     <property name="title"><string>Дані полісу</string></property>
+     <layout class="QFormLayout" name="formLayout">
+      <item row="0" column="0">
+       <widget class="QLabel" name="lblPolicyNumber"><property name="text"><string>Номер полісу *</string></property></widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLineEdit" name="editPolicyNumber">
+        <property name="placeholderText"><string>CA-2026-0001</string></property>
+        <property name="toolTip"><string>Унікальний номер договору страхування</string></property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="lblClient"><property name="text"><string>Клієнт *</string></property></widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QComboBox" name="comboClient">
+        <property name="toolTip"><string>Вибрати клієнта-страхувальника</string></property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="lblInsType"><property name="text"><string>Вид страхування *</string></property></widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QComboBox" name="comboInsType">
+        <property name="toolTip"><string>Вибрати вид страхування</string></property>
+       </widget>
+      </item>
+      <item row="3" column="0">
+       <widget class="QLabel" name="lblAgent"><property name="text"><string>Агент *</string></property></widget>
+      </item>
+      <item row="3" column="1">
+       <widget class="QComboBox" name="comboAgent">
+        <property name="toolTip"><string>Вибрати агента, що оформляє поліс</string></property>
+       </widget>
+      </item>
+      <item row="4" column="0">
+       <widget class="QLabel" name="lblStartDate"><property name="text"><string>Початок дії</string></property></widget>
+      </item>
+      <item row="4" column="1">
+       <widget class="QDateEdit" name="editStartDate">
+        <property name="calendarPopup"><bool>true</bool></property>
+        <property name="displayFormat"><string>dd.MM.yyyy</string></property>
+        <property name="toolTip"><string>Дата початку дії договору</string></property>
+       </widget>
+      </item>
+      <item row="5" column="0">
+       <widget class="QLabel" name="lblEndDate"><property name="text"><string>Закінчення дії</string></property></widget>
+      </item>
+      <item row="5" column="1">
+       <widget class="QDateEdit" name="editEndDate">
+        <property name="calendarPopup"><bool>true</bool></property>
+        <property name="displayFormat"><string>dd.MM.yyyy</string></property>
+        <property name="toolTip"><string>Дата закінчення дії договору (має бути після початку)</string></property>
+       </widget>
+      </item>
+      <item row="6" column="0">
+       <widget class="QLabel" name="lblInsuredSum"><property name="text"><string>Страхова сума *</string></property></widget>
+      </item>
+      <item row="6" column="1">
+       <widget class="QDoubleSpinBox" name="spinInsuredSum">
+        <property name="toolTip"><string>Максимальна сума страхового відшкодування</string></property>
+        <property name="suffix"><string> грн</string></property>
+        <property name="decimals"><number>2</number></property>
+        <property name="minimum"><double>1000.000000</double></property>
+        <property name="maximum"><double>99999999.990000</double></property>
+        <property name="singleStep"><double>10000.000000</double></property>
+        <property name="value"><double>100000.000000</double></property>
+       </widget>
+      </item>
+      <item row="7" column="0">
+       <widget class="QLabel" name="lblPremium"><property name="text"><string>Страховий платіж *</string></property></widget>
+      </item>
+      <item row="7" column="1">
+       <layout class="QHBoxLayout" name="hl_premium">
+        <item>
+         <widget class="QDoubleSpinBox" name="spinPremium">
+          <property name="toolTip"><string>Річний страховий внесок</string></property>
+          <property name="suffix"><string> грн</string></property>
+          <property name="decimals"><number>2</number></property>
+          <property name="minimum"><double>0.010000</double></property>
+          <property name="maximum"><double>9999999.990000</double></property>
+          <property name="singleStep"><double>100.000000</double></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btnCalcPremium">
+          <property name="text"><string>Розрахувати</string></property>
+          <property name="toolTip"><string>Автоматично розрахувати премію за тарифом</string></property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item row="8" column="0">
+       <widget class="QLabel" name="lblStatus"><property name="text"><string>Статус</string></property></widget>
+      </item>
+      <item row="8" column="1">
+       <widget class="QComboBox" name="comboStatus">
+        <property name="toolTip"><string>Поточний статус полісу</string></property>
+        <item><property name="text"><string>active</string></property></item>
+        <item><property name="text"><string>expired</string></property></item>
+        <item><property name="text"><string>terminated</string></property></item>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="lblError">
+     <property name="text"><string></string></property>
+     <property name="styleSheet"><string>color: red;</string></property>
+     <property name="wordWrap"><bool>true</bool></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QDialogButtonBox" name="buttonBox">
+     <property name="orientation"><enum>Qt::Horizontal</enum></property>
+     <property name="standardButtons"><set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set></property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

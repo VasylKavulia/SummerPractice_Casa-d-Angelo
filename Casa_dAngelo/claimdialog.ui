@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ClaimDialog</class>
+ <widget class="QDialog" name="ClaimDialog">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>500</width><height>420</height></rect></property>
+  <property name="windowTitle"><string>Страховий випадок</string></property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="spacing"><number>10</number></property>
+   <property name="leftMargin"><number>16</number></property>
+   <property name="topMargin"><number>16</number></property>
+   <property name="rightMargin"><number>16</number></property>
+   <property name="bottomMargin"><number>12</number></property>
+   <item>
+    <widget class="QGroupBox" name="groupClaim">
+     <property name="title"><string>Дані страхового випадку</string></property>
+     <layout class="QFormLayout" name="formLayout">
+      <item row="0" column="0">
+       <widget class="QLabel" name="lblPolicy"><property name="text"><string>Поліс *</string></property></widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QComboBox" name="comboPolicy">
+        <property name="toolTip"><string>Вибрати поліс, за яким реєструється випадок</string></property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="lblClaimDate"><property name="text"><string>Дата події</string></property></widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QDateEdit" name="editClaimDate">
+        <property name="calendarPopup"><bool>true</bool></property>
+        <property name="displayFormat"><string>dd.MM.yyyy</string></property>
+        <property name="toolTip"><string>Дата настання страхового випадку</string></property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="lblDescription"><property name="text"><string>Опис події *</string></property></widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QTextEdit" name="editDescription">
+        <property name="toolTip"><string>Детальний опис страхового випадку</string></property>
+        <property name="placeholderText"><string>Опишіть обставини страхового випадку...</string></property>
+        <property name="maximumHeight"><number>80</number></property>
+       </widget>
+      </item>
+      <item row="3" column="0">
+       <widget class="QLabel" name="lblClaimAmount"><property name="text"><string>Заявлений збиток *</string></property></widget>
+      </item>
+      <item row="3" column="1">
+       <widget class="QDoubleSpinBox" name="spinClaimAmount">
+        <property name="toolTip"><string>Сума заявленого збитку у гривнях</string></property>
+        <property name="suffix"><string> грн</string></property>
+        <property name="decimals"><number>2</number></property>
+        <property name="minimum"><double>0.010000</double></property>
+        <property name="maximum"><double>99999999.990000</double></property>
+        <property name="singleStep"><double>1000.000000</double></property>
+       </widget>
+      </item>
+      <item row="4" column="0">
+       <widget class="QLabel" name="lblPayoutAmount"><property name="text"><string>Сума виплати</string></property></widget>
+      </item>
+      <item row="4" column="1">
+       <widget class="QDoubleSpinBox" name="spinPayoutAmount">
+        <property name="toolTip"><string>Затверджена сума виплати (не більше заявленого збитку)</string></property>
+        <property name="suffix"><string> грн</string></property>
+        <property name="decimals"><number>2</number></property>
+        <property name="minimum"><double>0.000000</double></property>
+        <property name="maximum"><double>99999999.990000</double></property>
+        <property name="singleStep"><double>1000.000000</double></property>
+       </widget>
+      </item>
+      <item row="5" column="0">
+       <widget class="QLabel" name="lblStatus"><property name="text"><string>Статус</string></property></widget>
+      </item>
+      <item row="5" column="1">
+       <widget class="QComboBox" name="comboStatus">
+        <item><property name="text"><string>registered</string></property></item>
+        <item><property name="text"><string>review</string></property></item>
+        <item><property name="text"><string>paid</string></property></item>
+        <item><property name="text"><string>rejected</string></property></item>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="lblError">
+     <property name="text"><string></string></property>
+     <property name="styleSheet"><string>color: red;</string></property>
+     <property name="wordWrap"><bool>true</bool></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QDialogButtonBox" name="buttonBox">
+     <property name="orientation"><enum>Qt::Horizontal</enum></property>
+     <property name="standardButtons"><set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set></property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

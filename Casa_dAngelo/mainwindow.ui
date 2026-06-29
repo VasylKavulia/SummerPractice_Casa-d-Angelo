@@ -1,0 +1,609 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1280</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Casa d'Angelo — Система страхування бізнесів</string>
+  </property>
+
+  <!-- ═══════════════ ДІЙС (actions) ═══════════════ -->
+  <action name="actionExportCsv">
+   <property name="text"><string>Експорт CSV...</string></property>
+   <property name="toolTip"><string>Експортувати дані активної вкладки у CSV-файл</string></property>
+   <property name="shortcut"><string>Ctrl+E</string></property>
+  </action>
+  <action name="actionImportCsv">
+   <property name="text"><string>Імпорт CSV...</string></property>
+   <property name="toolTip"><string>Імпортувати клієнтів з CSV-файлу</string></property>
+   <property name="shortcut"><string>Ctrl+I</string></property>
+  </action>
+  <action name="actionExit">
+   <property name="text"><string>Вихід</string></property>
+   <property name="shortcut"><string>Ctrl+Q</string></property>
+  </action>
+  <action name="actionRefresh">
+   <property name="text"><string>Оновити</string></property>
+   <property name="toolTip"><string>Перезавантажити дані з бази (F5)</string></property>
+   <property name="shortcut"><string>F5</string></property>
+  </action>
+  <action name="actionStats">
+   <property name="text"><string>Статистика...</string></property>
+   <property name="toolTip"><string>Відкрити вікно статистики та графіків</string></property>
+  </action>
+  <action name="actionChangeTheme">
+   <property name="text"><string>Колір акценту...</string></property>
+   <property name="toolTip"><string>Змінити акцентний колір оформлення</string></property>
+  </action>
+  <action name="actionAbout">
+   <property name="text"><string>Про застосунок...</string></property>
+  </action>
+  <action name="actionAdd">
+   <property name="text"><string>Додати</string></property>
+   <property name="toolTip"><string>Додати новий запис в активній вкладці</string></property>
+  </action>
+
+  <!-- ═══════════════ ЦЕНТРАЛЬНИЙ ВІДЖЕТ ═══════════════ -->
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="mainLayout">
+    <property name="spacing"><number>4</number></property>
+    <property name="leftMargin"><number>6</number></property>
+    <property name="topMargin"><number>6</number></property>
+    <property name="rightMargin"><number>6</number></property>
+    <property name="bottomMargin"><number>4</number></property>
+    <item>
+     <widget class="QTabWidget" name="tabWidget">
+      <property name="currentIndex"><number>0</number></property>
+
+      <!-- ──── Вкладка: Клієнти ──── -->
+      <widget class="QWidget" name="tabClients">
+       <attribute name="title"><string>Клієнти</string></attribute>
+       <layout class="QVBoxLayout" name="vl_clients">
+        <property name="spacing"><number>4</number></property>
+        <property name="leftMargin"><number>4</number></property>
+        <property name="topMargin"><number>4</number></property>
+        <property name="rightMargin"><number>4</number></property>
+        <property name="bottomMargin"><number>4</number></property>
+        <item>
+         <layout class="QHBoxLayout" name="hl_clients">
+          <property name="spacing"><number>6</number></property>
+          <item>
+           <widget class="QLabel" name="lblSearchClients">
+            <property name="text"><string>Пошук:</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="editSearchClients">
+            <property name="placeholderText"><string>Введіть текст...</string></property>
+            <property name="toolTip"><string>Фільтр по таблиці клієнтів</string></property>
+            <property name="clearButtonEnabled"><bool>true</bool></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblCritClients">
+            <property name="text"><string>Поле:</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="comboSearchClients">
+            <property name="toolTip"><string>Вибрати поле для пошуку</string></property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="sp_clients">
+            <property name="orientation"><enum>Qt::Horizontal</enum></property>
+            <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnAddClient">
+            <property name="text"><string>Додати</string></property>
+            <property name="toolTip"><string>Додати нового клієнта</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnEditClient">
+            <property name="text"><string>Редагувати</string></property>
+            <property name="toolTip"><string>Редагувати обраного клієнта</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnDeleteClient">
+            <property name="text"><string>Видалити</string></property>
+            <property name="toolTip"><string>Видалити обраного клієнта</string></property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tableClients">
+          <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+          <property name="selectionMode"><enum>QAbstractItemView::SingleSelection</enum></property>
+          <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+          <property name="alternatingRowColors"><bool>true</bool></property>
+          <property name="sortingEnabled"><bool>true</bool></property>
+          <property name="contextMenuPolicy"><enum>Qt::CustomContextMenu</enum></property>
+          <column><property name="text"><string>ID</string></property></column>
+          <column><property name="text"><string>Назва компанії</string></property></column>
+          <column><property name="text"><string>ЄДРПОУ</string></property></column>
+          <column><property name="text"><string>Контактна особа</string></property></column>
+          <column><property name="text"><string>Телефон</string></property></column>
+          <column><property name="text"><string>Email</string></property></column>
+          <column><property name="text"><string>Адреса</string></property></column>
+          <column><property name="text"><string>Сфера діяльності</string></property></column>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+
+      <!-- ──── Вкладка: Поліси ──── -->
+      <widget class="QWidget" name="tabPolicies">
+       <attribute name="title"><string>Поліси</string></attribute>
+       <layout class="QVBoxLayout" name="vl_policies">
+        <property name="spacing"><number>4</number></property>
+        <property name="leftMargin"><number>4</number></property>
+        <property name="topMargin"><number>4</number></property>
+        <property name="rightMargin"><number>4</number></property>
+        <property name="bottomMargin"><number>4</number></property>
+        <item>
+         <layout class="QHBoxLayout" name="hl_policies">
+          <property name="spacing"><number>6</number></property>
+          <item>
+           <widget class="QLabel" name="lblSearchPolicies">
+            <property name="text"><string>Пошук:</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="editSearchPolicies">
+            <property name="placeholderText"><string>Введіть текст...</string></property>
+            <property name="toolTip"><string>Фільтр по таблиці полісів</string></property>
+            <property name="clearButtonEnabled"><bool>true</bool></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblCritPolicies">
+            <property name="text"><string>Поле:</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="comboSearchPolicies">
+            <property name="toolTip"><string>Вибрати поле для пошуку</string></property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="sp_policies">
+            <property name="orientation"><enum>Qt::Horizontal</enum></property>
+            <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnAddPolicy">
+            <property name="text"><string>Додати</string></property>
+            <property name="toolTip"><string>Оформити новий поліс</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnEditPolicy">
+            <property name="text"><string>Редагувати</string></property>
+            <property name="toolTip"><string>Редагувати обраний поліс</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnDeletePolicy">
+            <property name="text"><string>Видалити</string></property>
+            <property name="toolTip"><string>Видалити обраний поліс</string></property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tablePolicies">
+          <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+          <property name="selectionMode"><enum>QAbstractItemView::SingleSelection</enum></property>
+          <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+          <property name="alternatingRowColors"><bool>true</bool></property>
+          <property name="sortingEnabled"><bool>true</bool></property>
+          <property name="contextMenuPolicy"><enum>Qt::CustomContextMenu</enum></property>
+          <column><property name="text"><string>ID</string></property></column>
+          <column><property name="text"><string>Номер поліса</string></property></column>
+          <column><property name="text"><string>Клієнт</string></property></column>
+          <column><property name="text"><string>Вид страхування</string></property></column>
+          <column><property name="text"><string>Агент</string></property></column>
+          <column><property name="text"><string>Початок</string></property></column>
+          <column><property name="text"><string>Закінчення</string></property></column>
+          <column><property name="text"><string>Страхова сума</string></property></column>
+          <column><property name="text"><string>Премія</string></property></column>
+          <column><property name="text"><string>Статус</string></property></column>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+
+      <!-- ──── Вкладка: Платежі ──── -->
+      <widget class="QWidget" name="tabPayments">
+       <attribute name="title"><string>Платежі</string></attribute>
+       <layout class="QVBoxLayout" name="vl_payments">
+        <property name="spacing"><number>4</number></property>
+        <property name="leftMargin"><number>4</number></property>
+        <property name="topMargin"><number>4</number></property>
+        <property name="rightMargin"><number>4</number></property>
+        <property name="bottomMargin"><number>4</number></property>
+        <item>
+         <layout class="QHBoxLayout" name="hl_payments">
+          <property name="spacing"><number>6</number></property>
+          <item>
+           <widget class="QLabel" name="lblSearchPayments">
+            <property name="text"><string>Пошук:</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="editSearchPayments">
+            <property name="placeholderText"><string>Введіть текст...</string></property>
+            <property name="toolTip"><string>Фільтр по таблиці платежів</string></property>
+            <property name="clearButtonEnabled"><bool>true</bool></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblCritPayments">
+            <property name="text"><string>Поле:</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="comboSearchPayments">
+            <property name="toolTip"><string>Вибрати поле для пошуку</string></property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="sp_payments">
+            <property name="orientation"><enum>Qt::Horizontal</enum></property>
+            <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnAddPayment">
+            <property name="text"><string>Додати</string></property>
+            <property name="toolTip"><string>Зареєструвати новий платіж</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnEditPayment">
+            <property name="text"><string>Редагувати</string></property>
+            <property name="toolTip"><string>Редагувати обраний платіж</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnDeletePayment">
+            <property name="text"><string>Видалити</string></property>
+            <property name="toolTip"><string>Видалити обраний платіж</string></property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tablePayments">
+          <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+          <property name="selectionMode"><enum>QAbstractItemView::SingleSelection</enum></property>
+          <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+          <property name="alternatingRowColors"><bool>true</bool></property>
+          <property name="sortingEnabled"><bool>true</bool></property>
+          <property name="contextMenuPolicy"><enum>Qt::CustomContextMenu</enum></property>
+          <column><property name="text"><string>ID</string></property></column>
+          <column><property name="text"><string>Поліс</string></property></column>
+          <column><property name="text"><string>Сума, грн</string></property></column>
+          <column><property name="text"><string>Дата платежу</string></property></column>
+          <column><property name="text"><string>Метод</string></property></column>
+          <column><property name="text"><string>Статус</string></property></column>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+
+      <!-- ──── Вкладка: Виплати (страхові випадки) ──── -->
+      <widget class="QWidget" name="tabClaims">
+       <attribute name="title"><string>Виплати</string></attribute>
+       <layout class="QVBoxLayout" name="vl_claims">
+        <property name="spacing"><number>4</number></property>
+        <property name="leftMargin"><number>4</number></property>
+        <property name="topMargin"><number>4</number></property>
+        <property name="rightMargin"><number>4</number></property>
+        <property name="bottomMargin"><number>4</number></property>
+        <item>
+         <layout class="QHBoxLayout" name="hl_claims">
+          <property name="spacing"><number>6</number></property>
+          <item>
+           <widget class="QLabel" name="lblSearchClaims">
+            <property name="text"><string>Пошук:</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="editSearchClaims">
+            <property name="placeholderText"><string>Введіть текст...</string></property>
+            <property name="toolTip"><string>Фільтр по таблиці страхових випадків</string></property>
+            <property name="clearButtonEnabled"><bool>true</bool></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblCritClaims">
+            <property name="text"><string>Поле:</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="comboSearchClaims">
+            <property name="toolTip"><string>Вибрати поле для пошуку</string></property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="sp_claims">
+            <property name="orientation"><enum>Qt::Horizontal</enum></property>
+            <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnAddClaim">
+            <property name="text"><string>Додати</string></property>
+            <property name="toolTip"><string>Зареєструвати страховий випадок</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnEditClaim">
+            <property name="text"><string>Редагувати</string></property>
+            <property name="toolTip"><string>Редагувати страховий випадок</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnDeleteClaim">
+            <property name="text"><string>Видалити</string></property>
+            <property name="toolTip"><string>Видалити страховий випадок</string></property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tableClaims">
+          <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+          <property name="selectionMode"><enum>QAbstractItemView::SingleSelection</enum></property>
+          <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+          <property name="alternatingRowColors"><bool>true</bool></property>
+          <property name="sortingEnabled"><bool>true</bool></property>
+          <property name="contextMenuPolicy"><enum>Qt::CustomContextMenu</enum></property>
+          <column><property name="text"><string>ID</string></property></column>
+          <column><property name="text"><string>Поліс</string></property></column>
+          <column><property name="text"><string>Дата події</string></property></column>
+          <column><property name="text"><string>Опис</string></property></column>
+          <column><property name="text"><string>Заявлений збиток</string></property></column>
+          <column><property name="text"><string>Виплата, грн</string></property></column>
+          <column><property name="text"><string>Статус</string></property></column>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+
+      <!-- ──── Вкладка: Види страхування ──── -->
+      <widget class="QWidget" name="tabInsuranceTypes">
+       <attribute name="title"><string>Страхування</string></attribute>
+       <layout class="QVBoxLayout" name="vl_insurancetypes">
+        <property name="spacing"><number>4</number></property>
+        <property name="leftMargin"><number>4</number></property>
+        <property name="topMargin"><number>4</number></property>
+        <property name="rightMargin"><number>4</number></property>
+        <property name="bottomMargin"><number>4</number></property>
+        <item>
+         <layout class="QHBoxLayout" name="hl_insurancetypes">
+          <property name="spacing"><number>6</number></property>
+          <item>
+           <widget class="QLabel" name="lblSearchInsTypes">
+            <property name="text"><string>Пошук:</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="editSearchInsTypes">
+            <property name="placeholderText"><string>Введіть текст...</string></property>
+            <property name="toolTip"><string>Фільтр по видах страхування</string></property>
+            <property name="clearButtonEnabled"><bool>true</bool></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblCritInsTypes">
+            <property name="text"><string>Поле:</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="comboSearchInsTypes">
+            <property name="toolTip"><string>Вибрати поле для пошуку</string></property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="sp_instypes">
+            <property name="orientation"><enum>Qt::Horizontal</enum></property>
+            <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnAddInsType">
+            <property name="text"><string>Додати</string></property>
+            <property name="toolTip"><string>Додати вид страхування</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnEditInsType">
+            <property name="text"><string>Редагувати</string></property>
+            <property name="toolTip"><string>Редагувати вид страхування</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnDeleteInsType">
+            <property name="text"><string>Видалити</string></property>
+            <property name="toolTip"><string>Видалити вид страхування</string></property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tableInsTypes">
+          <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+          <property name="selectionMode"><enum>QAbstractItemView::SingleSelection</enum></property>
+          <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+          <property name="alternatingRowColors"><bool>true</bool></property>
+          <property name="sortingEnabled"><bool>true</bool></property>
+          <property name="contextMenuPolicy"><enum>Qt::CustomContextMenu</enum></property>
+          <column><property name="text"><string>ID</string></property></column>
+          <column><property name="text"><string>Назва</string></property></column>
+          <column><property name="text"><string>Опис</string></property></column>
+          <column><property name="text"><string>Базовий тариф (%)</string></property></column>
+          <column><property name="text"><string>Франшиза (%)</string></property></column>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+
+      <!-- ──── Вкладка: Користувачі (тільки admin) ──── -->
+      <widget class="QWidget" name="tabUsers">
+       <attribute name="title"><string>Користувачі</string></attribute>
+       <layout class="QVBoxLayout" name="vl_users">
+        <property name="spacing"><number>4</number></property>
+        <property name="leftMargin"><number>4</number></property>
+        <property name="topMargin"><number>4</number></property>
+        <property name="rightMargin"><number>4</number></property>
+        <property name="bottomMargin"><number>4</number></property>
+        <item>
+         <layout class="QHBoxLayout" name="hl_users">
+          <property name="spacing"><number>6</number></property>
+          <item>
+           <widget class="QLabel" name="lblSearchUsers">
+            <property name="text"><string>Пошук:</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="editSearchUsers">
+            <property name="placeholderText"><string>Введіть текст...</string></property>
+            <property name="toolTip"><string>Фільтр по таблиці користувачів</string></property>
+            <property name="clearButtonEnabled"><bool>true</bool></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblCritUsers">
+            <property name="text"><string>Поле:</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="comboSearchUsers">
+            <property name="toolTip"><string>Вибрати поле для пошуку</string></property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="sp_users">
+            <property name="orientation"><enum>Qt::Horizontal</enum></property>
+            <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnAddUser">
+            <property name="text"><string>Додати</string></property>
+            <property name="toolTip"><string>Додати нового користувача</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnEditUser">
+            <property name="text"><string>Редагувати</string></property>
+            <property name="toolTip"><string>Редагувати обраного користувача</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnDeleteUser">
+            <property name="text"><string>Видалити</string></property>
+            <property name="toolTip"><string>Видалити обраного користувача</string></property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tableUsers">
+          <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+          <property name="selectionMode"><enum>QAbstractItemView::SingleSelection</enum></property>
+          <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+          <property name="alternatingRowColors"><bool>true</bool></property>
+          <property name="sortingEnabled"><bool>true</bool></property>
+          <property name="contextMenuPolicy"><enum>Qt::CustomContextMenu</enum></property>
+          <column><property name="text"><string>ID</string></property></column>
+          <column><property name="text"><string>Логін</string></property></column>
+          <column><property name="text"><string>Роль</string></property></column>
+          <column><property name="text"><string>ПІБ</string></property></column>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+
+     </widget><!-- /tabWidget -->
+    </item>
+   </layout>
+  </widget><!-- /centralwidget -->
+
+  <!-- ═══════════════ МЕНЮ-БАР ═══════════════ -->
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect><x>0</x><y>0</y><width>1280</width><height>22</height></rect>
+   </property>
+   <widget class="QMenu" name="menuFile">
+    <property name="title"><string>Файл</string></property>
+    <addaction name="actionExportCsv"/>
+    <addaction name="actionImportCsv"/>
+    <addaction name="separator"/>
+    <addaction name="actionExit"/>
+   </widget>
+   <widget class="QMenu" name="menuData">
+    <property name="title"><string>Дані</string></property>
+    <addaction name="actionRefresh"/>
+   </widget>
+   <widget class="QMenu" name="menuReports">
+    <property name="title"><string>Звіти</string></property>
+    <addaction name="actionStats"/>
+   </widget>
+   <widget class="QMenu" name="menuView">
+    <property name="title"><string>Вигляд</string></property>
+    <addaction name="actionChangeTheme"/>
+   </widget>
+   <widget class="QMenu" name="menuHelp">
+    <property name="title"><string>Допомога</string></property>
+    <addaction name="actionAbout"/>
+   </widget>
+   <addaction name="menuFile"/>
+   <addaction name="menuData"/>
+   <addaction name="menuReports"/>
+   <addaction name="menuView"/>
+   <addaction name="menuHelp"/>
+  </widget>
+
+  <!-- ═══════════════ СТАТУС-БАР ═══════════════ -->
+  <widget class="QStatusBar" name="statusbar"/>
+
+  <!-- ═══════════════ ТУЛ-БАР ═══════════════ -->
+  <widget class="QToolBar" name="mainToolBar">
+   <property name="windowTitle"><string>Панель інструментів</string></property>
+   <attribute name="toolBarArea"><enum>TopToolBarArea</enum></attribute>
+   <attribute name="toolBarBreak"><bool>false</bool></attribute>
+   <addaction name="actionAdd"/>
+   <addaction name="actionRefresh"/>
+   <addaction name="separator"/>
+   <addaction name="actionExportCsv"/>
+   <addaction name="actionStats"/>
+   <addaction name="separator"/>
+   <addaction name="actionAbout"/>
+   <addaction name="separator"/>
+   <widget class="QToolButton" name="toolBtnClearSearch">
+    <property name="text"><string>✕ Пошук</string></property>
+    <property name="toolTip"><string>Скинути всі поля пошуку на всіх вкладках</string></property>
+    <property name="autoRaise"><bool>true</bool></property>
+   </widget>
+  </widget>
+
+ </widget><!-- /MainWindow -->
+ <resources/>
+ <connections/>
+</ui>

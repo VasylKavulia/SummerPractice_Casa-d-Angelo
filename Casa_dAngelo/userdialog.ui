@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>UserDialog</class>
+ <widget class="QDialog" name="UserDialog">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>440</width><height>320</height></rect></property>
+  <property name="windowTitle"><string>Користувач</string></property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="spacing"><number>10</number></property>
+   <property name="leftMargin"><number>16</number></property>
+   <property name="topMargin"><number>16</number></property>
+   <property name="rightMargin"><number>16</number></property>
+   <property name="bottomMargin"><number>12</number></property>
+   <item>
+    <widget class="QGroupBox" name="groupUser">
+     <property name="title"><string>Дані облікового запису</string></property>
+     <layout class="QFormLayout" name="formLayout">
+      <item row="0" column="0">
+       <widget class="QLabel" name="lblFullName"><property name="text"><string>ПІБ *</string></property></widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLineEdit" name="editFullName">
+        <property name="placeholderText"><string>Прізвище Ім&apos;я По-батькові</string></property>
+        <property name="toolTip"><string>Повне прізвище, ім&apos;я та по-батькові</string></property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="lblUsername"><property name="text"><string>Логін *</string></property></widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QLineEdit" name="editUsername">
+        <property name="placeholderText"><string>латинські літери, цифри</string></property>
+        <property name="toolTip"><string>Логін для входу до системи (унікальний)</string></property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="lblPassword"><property name="text"><string>Пароль *</string></property></widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QLineEdit" name="editPassword">
+        <property name="placeholderText"><string>Мінімум 6 символів</string></property>
+        <property name="toolTip"><string>Пароль (мінімум 6 символів)</string></property>
+        <property name="echoMode"><enum>QLineEdit::Password</enum></property>
+       </widget>
+      </item>
+      <item row="3" column="0">
+       <widget class="QLabel" name="lblShowPwd"><property name="text"><string></string></property></widget>
+      </item>
+      <item row="3" column="1">
+       <widget class="QCheckBox" name="checkShowPassword">
+        <property name="text"><string>Показати пароль</string></property>
+        <property name="toolTip"><string>Відобразити пароль у текстовому вигляді</string></property>
+       </widget>
+      </item>
+      <item row="4" column="0">
+       <widget class="QLabel" name="lblRole"><property name="text"><string>Роль</string></property></widget>
+      </item>
+      <item row="4" column="1">
+       <widget class="QComboBox" name="comboRole">
+        <property name="toolTip"><string>Рівень доступу користувача</string></property>
+        <item><property name="text"><string>agent</string></property></item>
+        <item><property name="text"><string>admin</string></property></item>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="lblError">
+     <property name="text"><string></string></property>
+     <property name="styleSheet"><string>color: red;</string></property>
+     <property name="wordWrap"><bool>true</bool></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QDialogButtonBox" name="buttonBox">
+     <property name="orientation"><enum>Qt::Horizontal</enum></property>
+     <property name="standardButtons"><set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set></property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

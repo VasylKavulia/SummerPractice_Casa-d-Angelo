@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>AboutDialog</class>
+ <widget class="QDialog" name="AboutDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>400</width>
+    <height>300</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Про застосунок</string>
+  </property>
+  <property name="modal">
+   <bool>true</bool>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="spacing"><number>12</number></property>
+   <property name="leftMargin"><number>24</number></property>
+   <property name="topMargin"><number>24</number></property>
+   <property name="rightMargin"><number>24</number></property>
+   <property name="bottomMargin"><number>16</number></property>
+
+   <item>
+    <widget class="QLabel" name="lblLogo">
+     <property name="alignment"><set>Qt::AlignHCenter</set></property>
+     <property name="minimumSize">
+      <size><width>80</width><height>80</height></size>
+     </property>
+     <property name="maximumSize">
+      <size><width>80</width><height>80</height></size>
+     </property>
+     <property name="toolTip"><string>Логотип Casa d'Angelo</string></property>
+    </widget>
+   </item>
+
+   <item>
+    <widget class="QLabel" name="lblAppName">
+     <property name="text"><string>🏢  Casa d'Angelo</string></property>
+     <property name="alignment"><set>Qt::AlignHCenter</set></property>
+     <property name="font">
+      <font>
+       <pointsize>18</pointsize>
+       <bold>true</bold>
+      </font>
+     </property>
+    </widget>
+   </item>
+
+   <item>
+    <widget class="QLabel" name="lblSubtitle">
+     <property name="text"><string>Система страхування бізнесів</string></property>
+     <property name="alignment"><set>Qt::AlignHCenter</set></property>
+     <property name="font">
+      <font>
+       <pointsize>11</pointsize>
+       <italic>true</italic>
+      </font>
+     </property>
+    </widget>
+   </item>
+
+   <item>
+    <widget class="QFrame" name="separator">
+     <property name="frameShape"><enum>QFrame::HLine</enum></property>
+     <property name="frameShadow"><enum>QFrame::Sunken</enum></property>
+    </widget>
+   </item>
+
+   <item>
+    <widget class="QLabel" name="lblInfo">
+     <property name="text"><string>&lt;table width="100%"&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Версія:&lt;/b&gt;&lt;/td&gt;&lt;td&gt;1.0.0&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Автор:&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Кавуля Василь Андрійович&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Група:&lt;/b&gt;&lt;/td&gt;&lt;td&gt;144А, спеціальність 122&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Керівник:&lt;/b&gt;&lt;/td&gt;&lt;td&gt;доц. Довгунь А.Я.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Заклад:&lt;/b&gt;&lt;/td&gt;&lt;td&gt;ЧНУ ім. Ю. Федьковича&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Рік:&lt;/b&gt;&lt;/td&gt;&lt;td&gt;2026&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;Технології:&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Qt 6 · C++17 · SQLite · CMake&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</string></property>
+     <property name="textFormat"><enum>Qt::RichText</enum></property>
+     <property name="alignment"><set>Qt::AlignLeft|Qt::AlignVCenter</set></property>
+    </widget>
+   </item>
+
+   <item>
+    <spacer name="vertSpacer">
+     <property name="orientation"><enum>Qt::Vertical</enum></property>
+     <property name="sizeHint" stdset="0"><size><width>20</width><height>10</height></size></property>
+    </spacer>
+   </item>
+
+   <item>
+    <widget class="QPushButton" name="btnClose">
+     <property name="text"><string>Закрити</string></property>
+     <property name="default"><bool>true</bool></property>
+    </widget>
+   </item>
+
+  </layout>
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>btnClose</sender>
+   <signal>clicked()</signal>
+   <receiver>AboutDialog</receiver>
+   <slot>accept()</slot>
+   <hints>
+    <hint type="sourcelabel"><x>200</x><y>280</y></hint>
+    <hint type="destinationlabel"><x>200</x><y>150</y></hint>
+   </hints>
+  </connection>
+ </connections>
+</ui>
